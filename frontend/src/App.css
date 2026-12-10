@@ -1,0 +1,394 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #fafaf5;
+  color: #333;
+  line-height: 1.6;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.app {
+  min-height: 100vh;
+  width: 100%;
+}
+
+.navbar {
+  min-height: 80px;
+  padding: 15px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  background: white;
+  box-shadow: 0 2px 10px rgba(0,0,0,.06);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  color: #27834a;
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+.logo span {
+  color: #e7a83e;
+}
+
+.logo small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #777;
+}
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.navbar nav button {
+  border: none;
+  background: transparent;
+  color: #333;
+  padding: 10px;
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+.navbar nav button:hover,
+.navbar nav button.active-link {
+  background: #e5f4e9;
+  color: #27834a;
+}
+
+.hero {
+  min-height: 440px;
+  padding: 90px 7%;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(rgba(20,65,35,.78),rgba(20,65,35,.78)),
+    url("https://images.unsplash.com/photo-1547592180-85f173990554?w=1600") center/cover;
+  color: white;
+}
+
+.hero-content {
+  max-width: 700px;
+}
+
+.hero-label {
+  color: #d5eacb;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.hero h1 {
+  font-size: clamp(34px,5vw,52px);
+  line-height: 1.2;
+  margin: 20px 0;
+}
+
+.hero p {
+  max-width: 600px;
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+
+.hero button,
+.section button,
+.recipe-card button {
+  border: none;
+  background: #27834a;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 7px;
+  font-weight: bold;
+}
+
+.hero button:hover,
+.section button:hover,
+.recipe-card button:hover {
+  background: #1d6338;
+  transform: translateY(-2px);
+}
+
+.section {
+  padding: 65px 7%;
+  text-align: center;
+  min-height: 400px;
+}
+
+.section h1 {
+  color: #246d3e;
+  font-size: 34px;
+  margin-bottom: 15px;
+}
+
+.section h2 {
+  color: #246d3e;
+  margin: 25px 0 15px;
+}
+
+.section > p {
+  margin-bottom: 20px;
+}
+
+.feature-grid,
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+  gap: 25px;
+  margin-top: 35px;
+  text-align: left;
+}
+
+.feature-card,
+.recipe-card {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 3px 15px rgba(0,0,0,.07);
+  transition: .3s ease;
+}
+
+.feature-card:hover,
+.recipe-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,.12);
+}
+
+.feature-card h3,
+.recipe-card h3 {
+  color: #246d3e;
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+.feature-card p,
+.recipe-card p {
+  margin-bottom: 12px;
+}
+
+.recipe-category {
+  display: inline-block;
+  background: #e5f4e9;
+  color: #246d3e;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.recipe-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.recipe-card button.favourite-button {
+  background: white;
+  color: #27834a;
+  border: 1px solid #27834a;
+}
+
+.section input {
+  width: min(100%,400px);
+  padding: 13px 15px;
+  margin: 15px 5px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  outline: none;
+  background: white;
+}
+
+.section input:focus {
+  border-color: #27834a;
+  box-shadow: 0 0 5px rgba(39,131,74,.2);
+}
+
+.category-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.category-buttons button {
+  background: white;
+  color: #27834a;
+  border: 1px solid #27834a;
+}
+
+.category-buttons button.selected {
+  background: #27834a;
+  color: white;
+}
+
+.budget-form {
+  max-width: 550px;
+  margin: 30px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(0,0,0,.07);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.budget-form label {
+  text-align: left;
+  font-weight: bold;
+  color: #246d3e;
+}
+
+.budget-form input {
+  width: 100%;
+  margin: 0;
+}
+
+.budget-form button {
+  width: 100%;
+}
+
+.error-message {
+  color: #c0392b;
+  background: #fdecec;
+  padding: 12px;
+  border-radius: 7px;
+}
+
+.recipe-details {
+  max-width: 950px;
+  margin: 40px auto;
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(0,0,0,.07);
+  text-align: left;
+}
+
+.recipe-details h1 {
+  color: #246d3e;
+  font-size: 35px;
+  margin: 25px 0 10px;
+}
+
+.recipe-details h2 {
+  margin-top: 30px;
+  font-size: 24px;
+}
+
+.recipe-details ul,
+.recipe-details ol {
+  padding-left: 25px;
+  margin-top: 15px;
+}
+
+.recipe-details li {
+  margin-bottom: 12px;
+}
+
+.servings-control {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 25px 0;
+  padding: 18px;
+  background: #f0f7f1;
+  border-radius: 8px;
+}
+
+.footer {
+  background: #183f2a;
+  color: white;
+  text-align: center;
+  padding: 35px 15px;
+  margin-top: 40px;
+}
+
+.footer h2 {
+  color: white;
+}
+
+.footer p {
+  margin: 5px 0;
+}
+
+@media(max-width:768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .navbar nav {
+    justify-content: center;
+  }
+
+  .hero {
+    min-height: 350px;
+    padding: 65px 20px;
+  }
+
+  .section {
+    padding: 45px 5%;
+  }
+
+  .recipe-details {
+    margin: 20px 10px;
+    padding: 22px;
+  }
+
+  .recipe-grid,
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width:420px) {
+  .navbar nav {
+    gap: 5px;
+  }
+
+  .navbar nav button {
+    font-size: 12px;
+    padding: 7px;
+  }
+
+  .logo {
+    font-size: 26px;
+  }
+
+  .hero h1 {
+    font-size: 29px;
+  }
+}
